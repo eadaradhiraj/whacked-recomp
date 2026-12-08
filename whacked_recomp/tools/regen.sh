@@ -1,21 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Re-generate C sources in whacked_recomp/src/recomp/gen from the analyzed
-# Whacked Default.xbe disassembly using xboxrecomp's static recompiler.
+# Re-generate C sources in whacked_recomp/src/recomp/gen from the
+# Whacked! Default.xbe using xboxrecomp's static recompilation pipeline.
 
 TOOLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RECOMP_DIR="$(cd "$TOOLS_DIR/.." && pwd)"
 ROOT_DIR="$(cd "$RECOMP_DIR/.." && pwd)"
 XBOXRECOMP_DIR="${XBOXRECOMP_DIR:-$ROOT_DIR/xboxrecomp}"
-PYTHON_BIN="${PYTHON_BIN:-$ROOT_DIR/.venv/bin/python}"
+if [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
+    PYTHON_BIN="${PYTHON_BIN:-$ROOT_DIR/.venv/bin/python}"
+else
+    PYTHON_BIN="${PYTHON_BIN:-$(command -v python3 || true)}"
+fi
+XBE_PATH="${XBE_PATH:-$ROOT_DIR/game/Default.xbe}"
+if [[ ! -f "$XBE_PATH" && -f "$ROOT_DIR/game/default.xbe" ]]; then
+    XBE_PATH="$ROOT_DIR/game/default.xbe"
+fi
 
-if [[ ! -x "$PYTHON_BIN" ]]; then
-    echo "Error: Python virtualenv interpreter not found at $PYTHON_BIN" >&2
+if [[ -z "$PYTHON_BIN" || ! -x "$PYTHON_BIN" ]]; then
+    echo "Error: python3 not found (checked $ROOT_DIR/.venv/bin/python and PATH)." >&2
     exit 1
 fi
 
 cd "$XBOXRECOMP_DIR"
+
+if [[ ! -f "tools/disasm/output/functions.json" ]]; then
+    if [[ ! -f "$XBE_PATH" ]]; then
+        echo "Error: XBE not found at $XBE_PATH. Place your legally-owned Whacked! files in game/." >&2
+        exit 1
+    fi
+    "$PYTHON_BIN" -m tools.disasm "$XBE_PATH" --text-only
+fi
+
+if [[ ! -f "tools/func_id/output/identified_functions.json" ]]; then
+    "$PYTHON_BIN" -m tools.func_id
+fi
+
+if [[ ! -f "tools/abi_analysis/output/abi_functions.json" ]]; then
+    "$PYTHON_BIN" -m tools.abi_analysis
+fi
 
 "$PYTHON_BIN" -m tools.recomp \
     --all \

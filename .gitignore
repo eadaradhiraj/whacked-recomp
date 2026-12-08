@@ -13,7 +13,7 @@ whacked_recomp/game
 *.sdo
 *.xbx
 
-# Generated recompiled C code (regenerate from Whacked.xbe via whacked_recomp/tools/regen.sh)
+# Generated recompiled C code (regenerate from Default.xbe via whacked_recomp/tools/regen.sh)
 whacked_recomp/src/recomp/gen/
 
 # Build outputs & binaries

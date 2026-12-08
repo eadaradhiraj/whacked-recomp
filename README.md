@@ -24,17 +24,17 @@ A static recompilation PC port of ***Whacked!*** (2002, Original Xbox), built on
 
 ### 1. Supply Your Own Game Files
 
-Place the extracted contents of your legally-owned *Whacked!* Xbox disc into `game/` at the repository root (so `game/Whacked.xbe` and the game asset directories exist).
+Place the extracted contents of your legally-owned *Whacked!* Xbox disc into `game/` at the repository root (so `game/Default.xbe` and the game asset directories exist).
 
 ### 2. Regenerate Recompiled C Sources
 
-Analyze `game/Whacked.xbe` with `xboxrecomp`'s pipeline into `whacked_recomp/src/recomp/gen/`, or run:
+Run the pipeline script (requires Python 3; on a fresh clone it automatically runs `tools.disasm` -> `tools.func_id` -> `tools.abi_analysis` -> `tools.recomp` on `game/Default.xbe`):
 
 ```bash
 ./whacked_recomp/tools/regen.sh
 ```
 
-`regen.sh` also applies the NV2A VBlank blocking-wait patch (`xbox_Nv2aWaitVblankClear`) so the game does not busy-spin a CPU core waiting on VBlank.
+`regen.sh` also applies the NV2A VBlank blocking-wait patch (`xbox_Nv2aWaitVblankClear` at `loc_00242A10`) so the game does not busy-spin a CPU core waiting on VBlank.
 
 ### 3. Build (`llvm-mingw` / Windows)
 
