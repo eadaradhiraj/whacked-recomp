@@ -1,0 +1,60 @@
+# Original Xbox game files & copyrighted assets (user must provide their own legally-owned copy)
+game/
+whacked_recomp/game
+*.xbe
+*.iso
+*.xiso
+*.pak
+*.str
+*.bik
+*.ctx
+*.saf
+*.lrn
+*.sdo
+*.xbx
+
+# Generated recompiled C code (regenerate from Whacked.xbe via whacked_recomp/tools/regen.sh)
+whacked_recomp/src/recomp/gen/
+
+# Build outputs & binaries
+build/
+whacked_recomp/build/
+xboxrecomp/build/
+xboxrecomp/build-win/
+out/
+bin/
+*.obj
+*.o
+*.lib
+*.a
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Local toolchain, Python venv, saves, and runtime logs
+toolchain/
+.venv/
+whacked_recomp/saves/
+*.log
+*.bmp
+*.png
+*.wav
+*.perf
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
