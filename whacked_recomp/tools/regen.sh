@@ -25,20 +25,26 @@ fi
 
 cd "$XBOXRECOMP_DIR"
 
-if [[ ! -f "tools/disasm/output/functions.json" ]]; then
+require_xbe() {
     if [[ ! -f "$XBE_PATH" ]]; then
         echo "Error: XBE not found at $XBE_PATH. Place your legally-owned Whacked! files in game/." >&2
         exit 1
     fi
+}
+
+if [[ ! -f "tools/disasm/output/functions.json" ]]; then
+    require_xbe
     "$PYTHON_BIN" -m tools.disasm "$XBE_PATH" --text-only
 fi
 
 if [[ ! -f "tools/func_id/output/identified_functions.json" ]]; then
-    "$PYTHON_BIN" -m tools.func_id
+    require_xbe
+    "$PYTHON_BIN" -m tools.func_id "$XBE_PATH"
 fi
 
 if [[ ! -f "tools/abi_analysis/output/abi_functions.json" ]]; then
-    "$PYTHON_BIN" -m tools.abi_analysis
+    require_xbe
+    "$PYTHON_BIN" -m tools.abi_analysis "$XBE_PATH"
 fi
 
 "$PYTHON_BIN" -m tools.recomp \
