@@ -78,4 +78,4 @@ On Linux with Wine:
 
 ## Legal
 
-*Whacked!* is © Microsoft / Presto Studios. This project is not affiliated with or endorsed by them. It contains no game assets, no Xbox BIOS or keys, and no recompiled game code; use it only with a copy of the game you own. Third-party components and their licences are listed in [`xboxrecomp/NOTICE`](xboxrecomp/NOTICE) and [`xboxrecomp/LICENSES/`](xboxrecomp/LICENSES/).
+*Whacked!* is © Microsoft / Presto Studios. This project is not affiliated with or endorsed by them. It contains no game assets, no Xbox BIOS or keys, and no recompiled game code; use it only with a copy of the game you own. Third-party components and their licences are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (and [`xboxrecomp/NOTICE`](xboxrecomp/NOTICE)).
