@@ -75,3 +75,7 @@ On Linux with Wine:
 | **`Arrow Keys`** | `D-Pad` |
 | **`F11`** / **`Alt+Enter`** | Toggle Borderless Fullscreen |
 | **`Alt+F4`** | Exit game |
+
+## Legal
+
+*Whacked!* is © Microsoft / Presto Studios. This project is not affiliated with or endorsed by them. It contains no game assets, no Xbox BIOS or keys, and no recompiled game code; use it only with a copy of the game you own. Third-party components and their licences are listed in [`xboxrecomp/NOTICE`](xboxrecomp/NOTICE) and [`xboxrecomp/LICENSES/`](xboxrecomp/LICENSES/).
