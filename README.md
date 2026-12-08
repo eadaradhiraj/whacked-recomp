@@ -28,9 +28,11 @@ Place the extracted contents of your legally-owned *Whacked!* Xbox disc into `ga
 
 ### 2. Regenerate Recompiled C Sources
 
-Run the pipeline script (requires Python 3; on a fresh clone it automatically runs `tools.disasm` -> `tools.func_id` -> `tools.abi_analysis` -> `tools.recomp` on `game/Default.xbe`):
+Install the `capstone` Python dependency (one-time) and run `regen.sh` (on a fresh clone it automatically runs `tools.disasm` -> `tools.func_id` -> `tools.abi_analysis` -> `tools.recomp` on `game/Default.xbe`):
 
 ```bash
+python3 -m venv .venv
+.venv/bin/pip install capstone
 ./whacked_recomp/tools/regen.sh
 ```
 
